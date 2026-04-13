@@ -1,0 +1,16 @@
+# Ejemplo: Apache HTTP Server 2.4 como reverse proxy frente a Spring Boot (Tomcat embebido).
+# Copiar a sites-available y ajustar ServerName / rutas SSL.
+#
+# sudo a2enmod proxy proxy_http ssl headers
+# DocumentRoot opcional; el tráfico API va al puerto 8080.
+
+<VirtualHost *:80>
+    ServerName api.nconsulting.local
+
+    ProxyPreserveHost On
+    ProxyPass / http://127.0.0.1:8080/
+    ProxyPassReverse / http://127.0.0.1:8080/
+
+    # CORS suele manejarse en Spring; aquí solo ejemplo de cabeceras:
+    # Header always set Access-Control-Allow-Origin "http://localhost:3000"
+</VirtualHost>

@@ -1,0 +1,39 @@
+# Virtualización / orquestación local (MySQL + API Spring Boot)
+# Uso: docker compose up --build
+# La API usa variables estándar de Spring Boot para sobreescribir datasource.
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: nconsulting-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: maxoz9987
+      MYSQL_DATABASE: nconsulting-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - nconsulting_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pmaxoz9987"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nconsulting-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/nconsulting-db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: maxoz9987
+
+volumes:
+  nconsulting_mysql_data:

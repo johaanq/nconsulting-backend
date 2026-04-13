@@ -1,0 +1,5 @@
+# Copia este archivo como application-local.properties (no se sube a Git)
+# y ajusta contraseña MySQL y secreto JWT para tu entorno local.
+
+spring.datasource.password=TU_CLAVE_MYSQL
+authorization.jwt.secret=TU_SECRETO_JWT_MINIMO_32_CARACTERES
